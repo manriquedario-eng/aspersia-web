@@ -413,6 +413,15 @@ img{display:block;max-width:100%;height:auto}
 @media (max-width:760px){.pie .envoltura{grid-template-columns:minmax(0,1fr);justify-items:start}.pie nav{justify-content:flex-start}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.aviso-cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:640px;margin:0 auto;background:#0C2747;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:14px;line-height:1.45;display:none}
+.aviso-cookies.visible{display:block}
+.aviso-cookies p{margin:0 0 10px}
+.aviso-cookies a{color:#7FC31C}
+.aviso-cookies .acciones{display:flex;gap:10px;flex-wrap:wrap}
+.aviso-cookies button{font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;border:1px solid #7FC31C;cursor:pointer;background:transparent;color:#fff;min-height:40px}
+.aviso-cookies button.si{background:#7FC31C;color:#0C2747}
+.privacidad .cambiar-cookies{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":"https://www.aspersia.com.ar/#empresa","name":"Aspersia Riegos Tecnológicos","alternateName":"Aspersia","url":"https://www.aspersia.com.ar/","logo":"https://www.aspersia.com.ar/img/marca.png","image":"https://www.aspersia.com.ar/img/dron-relevamiento.jpg","description":"Diseño, instalación, automatización y mantenimiento de riego por aspersión y goteo en Gran Mendoza. Relevamiento con dron y presupuesto sin cargo.","telephone":"+54 261 629 7363","email":"contacto@aspersia.com.ar","address":{"@type":"PostalAddress","addressRegion":"Mendoza","addressCountry":"AR"},"areaServed":[{"@type":"City","name":"Mendoza"},{"@type":"City","name":"Godoy Cruz"},{"@type":"City","name":"Luján de Cuyo"},{"@type":"City","name":"Maipú"},{"@type":"City","name":"Guaymallén"},{"@type":"City","name":"Las Heras"}],"knowsAbout":["Riego por aspersión","Riego automático","Riego por goteo","Reparación de riego"],"sameAs":["https://www.instagram.com/aspersia.riegos/","https://www.facebook.com/aspersia.riegos"]}
@@ -829,7 +838,7 @@ img{display:block;max-width:100%;height:auto}
     <img src="img/logo-blanco.png" alt="Aspersia Riegos Tecnológicos" width="96" height="86">
     <nav aria-label="Pie"><a href="#tecnologia">Tecnología</a><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
     <span>© <span id="anio">2026</span> Aspersia Riegos Tecnológicos · Mendoza</span>
-    <p class="privacidad"><b>Privacidad.</b> Este sitio no usa cookies ni guarda datos de quienes lo visitan: solo cuenta las visitas de forma anónima (cuántas, desde qué país y desde qué tipo de aparato). Los datos que nos envíes por WhatsApp, teléfono o correo se usan solo para responderte y preparar tu presupuesto, y no se comparten con terceros.</p>
+    <p class="privacidad"><b>Privacidad.</b> Con tu permiso, este sitio usa una etiqueta de Google Ads que cuenta cuántas personas tocan el botón de WhatsApp después de ver un anuncio. No enviamos tu teléfono, correo ni datos personales. Si no aceptás, no se carga y el sitio funciona igual. Además contamos las visitas de forma anónima (cuántas, desde qué país y desde qué tipo de aparato), sin cookies. Los datos que nos envíes por WhatsApp, teléfono o correo se usan solo para responderte y preparar tu presupuesto, y no se comparten con terceros. <button type="button" class="cambiar-cookies" id="cambiar-cookies">Cambiar mi elección sobre cookies</button></p>
   </div>
 </footer>
 
@@ -1168,5 +1177,42 @@ img{display:block;max-width:100%;height:auto}
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6dd401172db34e2f8f0f6a6651628bcd"}'></script><!-- End Cloudflare Web Analytics -->
+
+<div class="aviso-cookies" id="aviso-cookies" role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos una etiqueta de Google Ads, solo si aceptás, para saber cuántas consultas por WhatsApp llegan desde nuestros anuncios. No se envían tus datos personales. Más detalles en «Privacidad», al pie.</p>
+  <div class="acciones"><button type="button" class="si" id="cookies-si">Aceptar</button><button type="button" id="cookies-no">Rechazar</button></div>
+</div>
+<script>
+(function(){
+  // ID de Google Ads y etiqueta de conversión: se completan con los que da Google al crear la conversión.
+  var ADS_ID='AW-16912462369', ETIQUETA='nd0hCKDJ-NAdEKHkvoA_';
+  var CLAVE='aspersia-cookies', aviso=document.getElementById('aviso-cookies'), cargada=false;
+  function leer(){try{return localStorage.getItem(CLAVE)}catch(e){return null}}
+  function guardar(v){try{localStorage.setItem(CLAVE,v)}catch(e){}}
+  function cargarGoogle(){
+    if(cargada)return;cargada=true;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    // Sin datos de clientes: no se usan conversiones avanzadas ni datos de usuario.
+    gtag('config',ADS_ID,{allow_enhanced_conversions:false});
+    if(ADS_ID.indexOf('XXXX')<0){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ADS_ID;document.head.appendChild(s)}
+    else{console.log('[prueba] etiqueta de Google lista, pero sin ID real: no se descarga nada')}
+  }
+  function mostrar(){aviso.classList.add('visible')}
+  function ocultar(){aviso.classList.remove('visible')}
+  var v=leer();
+  if(v==='si')cargarGoogle();else if(v!=='no')mostrar();
+  document.getElementById('cookies-si').addEventListener('click',function(){guardar('si');ocultar();cargarGoogle()});
+  document.getElementById('cookies-no').addEventListener('click',function(){guardar('no');ocultar()});
+  document.getElementById('cambiar-cookies').addEventListener('click',function(){mostrar()});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
+    if(!a||!window.gtag||!cargada)return;
+    gtag('event','conversion',{send_to:ADS_ID+'/'+ETIQUETA});
+    console.log('[prueba] conversión "Clic en WhatsApp" enviada');
+  });
+})();
+</script>
 </body>
 </html>
